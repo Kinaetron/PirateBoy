@@ -173,4 +173,36 @@ SDL_AppResult SDL_AppIterate(void* appstate)
 
 void SDL_AppQuit(void* appstate, SDL_AppResult result)
 {
+	ppu_destroy();
+
+	if (gpu_device != NULL && window != NULL) {
+		SDL_ReleaseWindowFromGPUDevice(gpu_device, window);
+	}
+
+	if (gpu_device != NULL) 
+	{
+		SDL_DestroyGPUDevice(gpu_device);
+		gpu_device = NULL;
+	}
+
+	if (window != NULL) 
+	{
+		SDL_DestroyWindow(window);
+		window = NULL;
+	}
+
+	input_destroy();
+
+	if (memory != NULL)
+	{
+		unload_rom(memory);
+		free(memory);
+		memory = NULL;
+	}
+
+	if (registers != NULL) 
+	{
+		free(registers);
+		registers = NULL;
+	}
 }
