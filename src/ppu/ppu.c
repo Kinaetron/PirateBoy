@@ -699,3 +699,34 @@ void ppu_step(Memory* memory, uint8_t cycles)
 		lcd_interrupt_handler(memory, current_mode, line);
 	}
 }
+
+void ppu_destroy(void)
+{
+	if (renderer_texture != NULL)
+	{
+		renderer_destroy_texture(renderer_texture, ppu_gpu_device);
+		renderer_texture = NULL;
+	}
+
+	if (ppu_gpu_device != NULL) {
+		renderer_destroy(ppu_gpu_device);
+	}
+
+	if (background_queue != NULL)
+	{
+		destroy_queue(background_queue);
+		background_queue = NULL;
+	}
+
+	if (object_queue != NULL)
+	{
+		destroy_queue(object_queue);
+		object_queue = NULL;
+	}
+
+	if (pixel_buffer.pixels != NULL)
+	{
+		free(pixel_buffer.pixels);
+		pixel_buffer.pixels = NULL;
+	}
+}

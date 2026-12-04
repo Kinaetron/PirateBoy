@@ -375,14 +375,38 @@ SDL_AppResult renderer_render(SDL_Window* window, SDL_GPUDevice* device, Rendere
 
 void renderer_destroy_texture(RendererTexture* texture, SDL_GPUDevice* gpu_device)
 {
-	SDL_ReleaseGPUTexture(gpu_device, texture->texture);
-	SDL_ReleaseGPUSampler(gpu_device, texture->sampler);
+	if (texture == NULL) {
+		return;
+	}
+
+	if (texture->texture != NULL) {
+		SDL_ReleaseGPUTexture(gpu_device, texture->texture);
+	}
+
+	if (texture->sampler != NULL) {
+		SDL_ReleaseGPUSampler(gpu_device, texture->sampler);
+	}
+
 	free(texture);
 }
 
 void renderer_destroy(SDL_GPUDevice* gpu_device)
 {
-	SDL_ReleaseGPUGraphicsPipeline(gpu_device, pipeline);
-	SDL_ReleaseGPUBuffer(gpu_device, vertexBuffer);
-	SDL_ReleaseGPUBuffer(gpu_device, indexBuffer);
+	if (pipeline != NULL)
+	{
+		SDL_ReleaseGPUGraphicsPipeline(gpu_device, pipeline);
+		pipeline = NULL;
+	}
+
+	if (vertexBuffer != NULL)
+	{
+		SDL_ReleaseGPUBuffer(gpu_device, vertexBuffer);
+		vertexBuffer = NULL;
+	}
+
+	if (indexBuffer != NULL)
+	{
+		SDL_ReleaseGPUBuffer(gpu_device, indexBuffer);
+		indexBuffer = NULL;
+	}
 }

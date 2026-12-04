@@ -15,5 +15,6 @@ typedef enum
 void ppu_post_boot(Memory* memory);
 void ppu_step(Memory* memory, uint8_t cycles);
 SDL_AppResult ppu_initialize(SDL_Window* window, SDL_GPUDevice* gpu_device);
+void ppu_destroy(void);
 
 #endif

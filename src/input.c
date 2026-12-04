@@ -82,7 +82,9 @@ InputState* input_state(void) {
 
 void input_destroy(void)
 {
-	if (gamepad) { 
-		SDL_CloseGamepad(gamepad); gamepad = NULL; 
+	if (gamepad != NULL) 
+	{ 
+		SDL_CloseGamepad(gamepad); 
+		gamepad = NULL; 
 	}
 }
